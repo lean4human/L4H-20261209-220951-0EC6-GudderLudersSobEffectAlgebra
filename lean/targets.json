@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220951-0EC6-GudderLudersSobEffectAlgebra",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Decide whether for every such finite-dimensional, finite-outcome Lüders instrument, $U_{\\mathcal L}$ is a sub-observable effect algebra (Sob effect algebra) in Gudder's sense. In other words, is it always a subset of the sub-observables satisfying all three conditions?\n\n1. There exists an observable $Z\\in U_{\\mathcal L}$.\n2. For that same $Z$, every $A\\in U_{\\mathcal L}$ satisfies $Z-A\\in U_{\\mathcal L}$.\n3. If $A,B\\in U_{\\mathcal L}$ and their componentwise sum $A+B$ is a sub-observable, then $A+B\\in U_{\\mathcal L}$.\n\nThe Lean target is this universal matrix assertion. A finite-dimensional counterexample would also establish the general conjecture that the dual image of effects under a quantum instrument need not be a Sob effect algebra.",
+          "title": "Gudder’s Lüders-instrument sub-observable effect algebra question in finite dimensions",
+          "value": "The question tests whether the dual image of quantum effects is closed under the sum operation inherited from the ambient sub-observables. It distinguishes this closure condition from compatibility defined through effect preimages, and determines whether the sharp Lüders result extends to arbitrary finite Lüders instruments."
+        },
+        "zh": {
+          "statement": "判断每个上述有限维、有限结果的 Lüders 仪器所决定的集合 $U_{\\mathcal L}$ 是否都是 Gudder 意义下的子可观测量效应代数（Sob effect algebra）。也就是说，它是否总是子可观测量集合的一个子集，并满足下列三个条件？\n\n1. 存在可观测量 $Z\\in U_{\\mathcal L}$。\n2. 对同一个 $Z$，每个 $A\\in U_{\\mathcal L}$ 都满足 $Z-A\\in U_{\\mathcal L}$。\n3. 若 $A,B\\in U_{\\mathcal L}$ 且逐分量之和 $A+B$ 是子可观测量，则 $A+B\\in U_{\\mathcal L}$。\n\nLean 目标为这一全称矩阵命题。一个有限维反例也足以证实原文的总猜想，即量子仪器的对偶在效应集合上的像未必构成子可观测量效应代数。",
+          "title": "Gudder 的有限维 Lüders 仪器子可观测量效应代数问题",
+          "value": "本题检验量子效应的对偶像在环境子可观测量的求和运算下是否封闭，区分这种封闭性与通过效应原像定义的相容性，并判断锐 Lüders 仪器的结果能否推广到任意有限 Lüders 仪器。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stan Gudder"
+        ],
+        "locator": "§3, Example 3, p. 14 (PDF p. 14), opening sentences. The general conjecture follows Theorem 3.1 on p. 11, with (S1)–(S3) on the same page.",
+        "path": "README.md",
+        "prior_credit": "Gudder posed the general conjecture after Theorem 3.1 and the Lüders question in Example 3 (2023), proving closure there when the effects defining the Lüders instrument are projections. TrureTuring’s fixed declaration D5.S3.Quantum.Measurement.LudersSubObservableClosure.result refutes the universal finite matrix assertion with a two-outcome qubit Lüders instrument. This answers Example 3 negatively and establishes the general existential conjecture.",
+        "revision": "318241876910acc48fb6530d6b029e4023808903",
+        "sha256": "4ddee559e98c9f4a78aba6d04f3d8cb048ff1c632277881ab1bdeeae3223927d"
+      },
+      "state": "preparing",
+      "target_digest": "ee0735033ad07aaaaab903501f7c72712c283ee22103ed7edc0039b4ba27ce04"
+    }
+  }
 }
