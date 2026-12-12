@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Outcome cardinality zero forces the identity to be zero, so the Hilbert space is trivial and the empty family satisfies the conclusion.",
+      "clause": "domain-and-direction",
+      "conclusion": "For each admissible family the conclusion is the positive assertion that its dual image is a Sob effect algebra.",
+      "definitions": "Completeness of the complex inner product space gives a Hilbert space. The outcome set is represented by the finite type of the indicated cardinality.",
+      "dependencies": "The target uses the normed additive group, complex inner product and completeness instances from Mathlib.",
+      "hypotheses": "The two input implications require each family member to be positive and the sum of its squares to be the identity.",
+      "nonvacuity": "The identity defines an admissible one-outcome instrument on any nonzero complex Hilbert space.",
+      "quantifiers": "First quantify over the Hilbert space and its structures, then the finite outcome cardinality and each operator family on those outcomes.",
+      "scope_and_credit": "The unrestricted Hilbert-space dimension follows Gudder’s opening definitions and the arbitrary Lüders instrument in Example Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and identity operators satisfy both effect inequalities, including when they coincide on the zero space.",
+      "clause": "operator-order-and-effects",
+      "conclusion": "This order yields both lower and upper bounds of an effect when used in the image definition on line twenty-five.",
+      "definitions": "The complex order requires that each tested quadratic form be real and nonnegative. The upper bound on an effect is encoded by positivity of the identity minus the effect.",
+      "dependencies": "The inner product and the scoped complex order determine positivity. The target uses the same predicate for effects, roots and outcome operators.",
+      "hypotheses": "The tested operators are bounded complex linear endomorphisms as in the paper, including the operator used as an input effect.",
+      "nonvacuity": "The order admits intermediate effects such as a positive scalar multiple of the identity with scalar strictly below one.",
+      "quantifiers": "Positivity applies to each operator by testing its quadratic form on every vector of the given Hilbert space.",
+      "scope_and_credit": "The order and effect definitions are from Gudder’s Section Two on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty event gives the zero operator. For the empty outcome set both the family and its total are zero.",
+      "clause": "finite-subobservables",
+      "conclusion": "The two conjuncts are precisely positivity of the singleton components and the total upper bound required for a sub-observable.",
+      "definitions": "A positive family with total bounded by the identity defines an effect at each event by summing over the event. A finite effect-valued additive map is recovered from these singleton values.",
+      "dependencies": "Finite sums and subtraction of bounded operators encode the total inequality via the positivity predicate.",
+      "hypotheses": "Each component is a bounded operator and the underlying finite outcome set carries all subsets as events.",
+      "nonvacuity": "The zero family is always a sub-observable, and a family with positive entries summing to the identity is also one.",
+      "quantifiers": "The first conjunct applies to every singleton outcome. The second uses the sum over the entire finite outcome type.",
+      "scope_and_credit": "Gudder gives the sub-observable definition on page three and the finite event-sum representation on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero effect has the zero positive root. A one-outcome instrument on a nonzero space has identity as the only positive root.",
+      "clause": "positive-roots-and-normalization",
+      "conclusion": "This precisely gives a finite observable and the Lüders instrument whose dual image is tested in the conclusion.",
+      "definitions": "The outcome effects are the squares of the positive roots. Composition of a root with itself is the operator square.",
+      "dependencies": "The correspondence uses the unique positive square root of a bounded positive operator and finite operator composition.",
+      "hypotheses": "Every root must be positive, and the sum of the squares must be exactly the identity operator.",
+      "nonvacuity": "The identity family is normalized for one outcome. The existing qubit example has two positive normalized roots.",
+      "quantifiers": "For each complete complex inner product space and finite outcome count, the requirement applies to every family of bounded endomorphisms.",
+      "scope_and_credit": "The positive square roots and Lüders state update occur on page four, and Example Three uses this same instrument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero effect yields the zero family. The identity effect yields the measured observable because its components are the squares of the roots.",
+      "clause": "dual-image",
+      "conclusion": "The image is exactly the set of sub-observables determined by the dual instrument. Its event maps are sums of the corresponding singleton components.",
+      "definitions": "An effect has both positivity conditions. Each outcome component composes the root on the left and on the right of that effect.",
+      "dependencies": "The paper obtains the dual action on bounded effects by trace duality. The finite operator sandwich already represents that action in Lean.",
+      "hypotheses": "The image is applied to a family satisfying the root positivity and square normalization required by the target.",
+      "nonvacuity": "The image always has the identity-effect preimage, even when the outcome set is empty and the space is trivial.",
+      "quantifiers": "Membership quantifies existentially over one common bounded effect. The same witness is used at every outcome in the family.",
+      "scope_and_credit": "The definition is Gudder’s from page five, applied as the image under study at the start of Example Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the trivial Hilbert space the zero and identity operators coincide, and the sole operator family can serve as the observable witness.",
+      "clause": "ambient-subset-and-unit",
+      "conclusion": "The first conjunct encodes the ambient sub-observable subset and the existential conjunct begins Gudder’s first Sob condition.",
+      "definitions": "An observable is a sub-observable whose total is equal to the identity. Its finite event representation is already fixed.",
+      "dependencies": "The condition reuses the finite sub-observable predicate, finite sum, and identity map for the observable test.",
+      "hypotheses": "All members have the common outcome type. The total of the chosen member is required to be an equality.",
+      "nonvacuity": "The identity effect gives the measured observable in the dual image by the normalization of the Lüders roots.",
+      "quantifiers": "Each member must be a sub-observable, and there must exist an observable belonging to the very same image.",
+      "scope_and_credit": "This is Gudder’s ambient subset requirement and first condition on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the member to be the chosen observable gives the zero family as its complement.",
+      "clause": "complement",
+      "conclusion": "The image contains the difference obtained by subtracting each of its members from the chosen observable.",
+      "definitions": "Subtraction of families is componentwise and corresponds to subtraction of the finite event maps.",
+      "dependencies": "The target uses pointwise subtraction on the function type and set membership in the already defined dual image.",
+      "hypotheses": "The member being complemented is assumed to be in the image, and the chosen reference is the normalized observable of the first condition.",
+      "nonvacuity": "For the measured observable, the complement of the image of an effect is the image of the difference between the identity and that effect.",
+      "quantifiers": "After choosing one observable in the image, universally quantify over each member of the image while keeping that observable fixed.",
+      "scope_and_credit": "This is the second Sob condition on page eleven with the identical observable witness from the first condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding a zero member leaves the other member unchanged. The pair can also consist of one member taken twice.",
+      "clause": "ambient-sum",
+      "conclusion": "Whenever the ambient sum is a sub-observable the image must contain that sum. The implication has exactly the direction tested in Example Three.",
+      "definitions": "Addition is componentwise. The admissibility condition is sub-observability of the resulting family in the common outcome space.",
+      "dependencies": "This clause uses pointwise addition and the sub-observable predicate. Its trigger is the positivity and total bound of the resulting family.",
+      "hypotheses": "Both summands are in the image and their sum must pass the ambient sub-observable predicate.",
+      "nonvacuity": "The fixed qubit example uses the same image member twice and the resulting family is a sub-observable.",
+      "quantifiers": "Quantify independently over both image members, allowing them to be equal, and require the condition for every admissible pair.",
+      "scope_and_credit": "This is Gudder’s third condition on page eleven. Gudder proves it in the sharp case and Trureturing’s qubit witness violates it in the unsharp case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b041a73ec4aa19027c1677f6061a897b42cd95d98171e588948b022ed24b72d",
+  "repository": "lean4human/L4H-20261209-220951-0EC6-GudderLudersSobEffectAlgebra",
+  "reviewer_operation": "site-review-9C9YvMVu4Ipf8OrXddiAz8SHj2jdXoaBrwOE1Qj9590",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening of Gudder’s Example Three asks for the Sob property of an arbitrary Lüders instrument as defined from a finite observable in Section Two. For each listed obligation the frozen manuscript agrees with the paper and the operator target. On a finite set the singleton values determine every event, including the empty and full events, so normalization and the two closure operations are retained. The chosen observable has the same scope in the existence and complement clauses. The ambient admissibility test for addition is exactly the third Sob condition. The separate existence conjecture on page eleven has a different quantifier and a separate registration.",
+  "source_digest": "13ae443411b8115487b6a9ee56a2b88c35e45fe2070fb316c7f06db9ff664a47",
+  "target_id": "proposition"
+}
