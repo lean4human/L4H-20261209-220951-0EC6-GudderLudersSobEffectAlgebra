@@ -24,6 +24,30 @@
           "value": "本题检验量子效应的对偶像对环境子可观测量的求和运算是否封闭，区分这种封闭性与通过效应原像定义的相容性，并问锐 Lüders 仪器的结论能否推广到复 Hilbert 空间上的所有有限结果 Lüders 仪器。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty outcome family can satisfy normalization only on the zero Hilbert space, where the identity is zero and the sole family meets all three conditions. Zero individual outcome operators and the endpoint effects zero and identity are allowed.",
+        "correspondence": {
+          "conclusion": "Every image member is a sub-observable. The image contains an observable that serves as the common reference for all differences, and contains the sum of any two of its members whenever that sum is a sub-observable.",
+          "correspondence": "On a finite outcome space all events are unions of singleton outcomes. Addition, subtraction and normalization therefore reduce to the component operations and full finite sum used in the target. The three conditions use ambient sub-observability as in page eleven.",
+          "definitions": "Represent each finite event map by its operators on the singleton outcomes. An effect is a bounded positive operator such that the identity minus that operator is positive. The image sandwiches one common effect between the same positive square roots at every outcome.",
+          "hypotheses": "The domain is a complete complex inner product space with any finite number of outcomes. The family consists of positive bounded operators whose squares sum to the identity, which are exactly the positive roots of the outcome effects of a finite observable.",
+          "reviewer": "site-review-9C9YvMVu4Ipf8OrXddiAz8SHj2jdXoaBrwOE1Qj9590",
+          "scope": "This registration states the positive universal assertion corresponding to Example Three. Gudder proves the case of projection outcome effects in the same example. The separate existence conjecture after Theorem Three dot One may use the same counterexample and has its own registration.",
+          "source_statement": "Stan Gudder asks at the start of Example Three on page fourteen whether the sub-observables determined by an arbitrary Lüders instrument form a Sob effect algebra. His finite-observable construction on pages four and five supplies the instrument and its dual image."
+        },
+        "dependencies": "The target uses Mathlib for the complex order, Hilbert-space operations, continuous linear maps and finite sums. It directly defines positivity, image membership and the required closure. The externally formalized matrix counterexample is credited in the literature and is independent of the target definitions.",
+        "domains": "The Hilbert space may have any dimension within the target type universe. The outcome cardinality ranges over the natural numbers, and every operator variable in the families is a continuous complex linear endomorphism.",
+        "evidence": {
+          "audit_sha256": "1644a95e5f272d85fe5d21ca820dd009c4b7475fdc118ddd3a1854de3977428b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b041a73ec4aa19027c1677f6061a897b42cd95d98171e588948b022ed24b72d"
+        },
+        "nonvacuity": "On a nonzero Hilbert space the one-outcome family containing the identity satisfies the input assumptions. The fixed two-outcome qubit example supplies an admissible unsharp witness for the question about all such instruments.",
+        "preparer": "site-publication-cd13c77d6f7420f89d0e67a78830675d2bd49b4a",
+        "reviewer": "site-review-9C9YvMVu4Ipf8OrXddiAz8SHj2jdXoaBrwOE1Qj9590",
+        "source_sha256": "13ae443411b8115487b6a9ee56a2b88c35e45fe2070fb316c7f06db9ff664a47",
+        "target_digest": "cb687688285fef09928911f2ce2e00e6eeb5267f4eb5703923ae36365539abd1"
+      },
       "source": {
         "authors": [
           "Stan Gudder"
@@ -34,7 +58,7 @@
         "revision": "cd13c77d6f7420f89d0e67a78830675d2bd49b4a",
         "sha256": "13ae443411b8115487b6a9ee56a2b88c35e45fe2070fb316c7f06db9ff664a47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb687688285fef09928911f2ce2e00e6eeb5267f4eb5703923ae36365539abd1"
     }
   }
