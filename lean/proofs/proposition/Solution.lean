@@ -17,22 +17,25 @@ private noncomputable def matrixOperator (d : ℕ) :
 private theorem operator_positive_iff {H : Type} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] (T : H →L[ℂ] H) :
     GudderLuders.IsPositive T ↔ T.IsPositive := by
-  refine ⟨fun h => (ContinuousLinearMap.isPositive_iff_complex T).mpr ?_,
-    fun h v => h.inner_nonneg_right v⟩
-  intro v
-  have hright : 0 ≤ ⟪v, T v⟫_ℂ := h v
-  rw [Complex.le_def] at hright
-  have hre : 0 ≤ (⟪T v, v⟫_ℂ).re := by
-    rw [← inner_conj_symm (𝕜 := ℂ) (T v) v]
-    exact hright.1
-  have him : (⟪T v, v⟫_ℂ).im = 0 := by
-    have hright_im : (⟪v, T v⟫_ℂ).im = 0 := by
-      simpa only [Complex.zero_im, eq_comm] using hright.2
-    rw [← inner_conj_symm (𝕜 := ℂ) (T v) v]
-    change -(⟪v, T v⟫_ℂ).im = 0
-    rw [hright_im, neg_zero]
-  refine ⟨Complex.ext rfl ?_, hre⟩
-  rw [him]
+  constructor
+  · intro h
+    apply (ContinuousLinearMap.isPositive_iff_complex T).mpr
+    intro v
+    have hright : 0 ≤ (⟪v, T v⟫_ℂ).re ∧ 0 = (⟪v, T v⟫_ℂ).im :=
+      Complex.nonneg_iff.mp (h v)
+    have hre : (⟪T v, v⟫_ℂ).re = (⟪v, T v⟫_ℂ).re :=
+      inner_re_symm (𝕜 := ℂ) (T v) v
+    have him : (⟪T v, v⟫_ℂ).im = -(⟪v, T v⟫_ℂ).im :=
+      inner_im_symm (𝕜 := ℂ) (T v) v
+    have himZero : (⟪T v, v⟫_ℂ).im = 0 := by
+      rw [him, ← hright.2, neg_zero]
+    change ((⟪T v, v⟫_ℂ).re : ℂ) = ⟪T v, v⟫_ℂ ∧ 0 ≤ (⟪T v, v⟫_ℂ).re
+    constructor
+    · exact Complex.ext (Complex.ofReal_re _) ((Complex.ofReal_im _).trans himZero.symm)
+    · rw [hre]
+      exact hright.1
+  · intro h v
+    exact h.inner_nonneg_right v
 
 private theorem matrixOperator_positive_iff {d : ℕ} (M : Matrix (Fin d) (Fin d) ℂ) :
     GudderLuders.IsPositive (matrixOperator d M) ↔ M.PosSemidef := by
